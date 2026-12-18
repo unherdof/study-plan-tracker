@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>خطة المذاكرة</title>
+<meta name="description" content="متابعة خطة مذاكرة يوم بيوم، بعدّاد تقدم لكل مادة. العلامات بتتحفظ في المتصفح." />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#080e16" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23080e16'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%236ec3ae'/%3E%3C/svg%3E" />
+<style>
+    :root {
+        --trk-surface: #0f1926;
+        --trk-surface-2: #14202f;
+        --trk-line: rgba(238, 243, 248, 0.09);
+        --trk-line-strong: rgba(238, 243, 248, 0.18);
+        --trk-text: #eef3f8;
+        --trk-muted: #9fb0c2;
+        --trk-dim: #74879b;
+        --trk-teal: #6ec3ae;
+        --trk-teal-soft: rgba(110, 195, 174, 0.13);
+        --trk-amber: #dcc08a;
+        --trk-amber-soft: rgba(220, 192, 138, 0.09);
+        --trk-font: "Noto Sans Arabic", "Segoe UI", Tahoma, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    html {
+        background: #080e16;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        margin: 0;
+        background: #080e16;
+        color: var(--trk-text);
+        font-family: var(--trk-font);
+        font-size: 15px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    .page {
+        display: flex;
+        flex-direction: column;
+        gap: 34px;
+        max-width: 840px;
+        margin: 0 auto;
+        padding: 34px 20px 56px;
+    }
+
+    /* الترويسة: عنوان الخطة في نص الصفحة */
+    .trk-masthead {
+        padding: 10px 0 2px;
+        text-align: center;
+        background: radial-gradient(72% 150% at 50% -12%, rgba(110, 195, 174, 0.085), rgba(8, 14, 22, 0) 68%);
+    }
+
+    .trk-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        font-size: 12px;
+        line-height: 20px;
+        color: var(--trk-teal);
+    }
+
+    .trk-eyebrow::before {
+        content: "";
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--trk-teal);
+    }
+
+    .trk-name {
+        margin: 8px 0 0;
+        font-size: clamp(34px, 6.4vw, 56px);
+        font-weight: 600;
+        line-height: 1.2;
+        color: #f7fafc;
+        letter-spacing: 0;
+    }
+
+    .trk-masthead-sub {
+        margin: 12px 0 0;
+        font-size: 13px;
+        line-height: 22px;
+        color: var(--trk-muted);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .trk-masthead-rule {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        max-width: 260px;
+        height: 1px;
+        margin: 22px auto 0;
+        background: var(--trk-line);
+    }
+
+    .trk-masthead-rule span {
+        width: 46px;
+        height: 1px;
+        background: var(--trk-teal);
+    }
+
+    .trk-masthead-note {
+        max-width: 42ch;
+        margin: 18px auto 0;
+        font-size: 13px;
+        line-height: 24px;
+        color: var(--trk-muted);
+    }
+
+    /* عناوين الأقسام */
+    .trk-section {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .trk-sec-head {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 16px;
+    }
+
+    .trk-sec-title {
+        margin: 0;
+        font-size: 21px;
+        font-weight: 600;
+        line-height: 32px;
+        color: var(--trk-text);
+        white-space: nowrap;
+    }
+
+    .trk-sec-rule {
+        position: relative;
+        flex: 1 1 auto;
+        height: 1px;
+        background: var(--trk-line);
+    }
+
+    .trk-sec-rule::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: 0;
+        top: -2px;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--trk-teal);
+    }
+
+    /* الامتحان القادم */
+    .trk-exam-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 22px 22px;
+        border: 1px solid var(--trk-line);
+        border-radius: 16px;
+        background: var(--trk-surface);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+    }
+
+    .trk-exam-main {
+        min-width: 0;
+    }
+
+    .trk-exam-name {
+        margin: 0;
+        font-size: 21px;
+        font-weight: 600;
+        line-height: 34px;
+        color: var(--trk-text);
+    }
+
+    .trk-exam-when {
+        margin: 4px 0 0;
+        font-size: 13px;
+        line-height: 22px;
+        color: var(--trk-muted);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .trk-exam-count {
+        display: flex;
+        flex: 0 0 auto;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        padding-inline-start: 22px;
+        border-inline-start: 1px solid var(--trk-line);
+    }
+
+    .trk-exam-num {
+        font-size: 42px;
+        font-weight: 500;
+        line-height: 1.1;
+        color: var(--trk-teal);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .trk-exam-unit {
+        font-size: 12px;
+        color: var(--trk-muted);
+    }
+
+    .trk-exam-today {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--trk-teal);
+    }
+
+    /* المؤشرات */
+    .trk-stats {
+        display: grid;
+        overflow: hidden;
+        border: 1px solid var(--trk-line);
+        border-radius: 16px;
+        background: var(--trk-surface);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+    }
+
+    .trk-stat {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: baseline;
+        gap: 10px;
+        padding: 14px 18px;
+        border-block-start: 1px solid var(--trk-line);
+    }
+
+    .trk-stat:first-child {
+        border-block-start: 0;
+    }
+
+    .trk-stat-value {
+        font-size: 26px;
+        font-weight: 600;
+        line-height: 1.35;
+        color: var(--trk-text);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .trk-stat-label {
+        font-size: 13px;
+        color: var(--trk-muted);
+    }
+
+    .trk-stat-note {
+        font-size: 12px;
+        color: var(--trk-dim);
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* تقدم المواد */
+    .trk-subjects {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .trk-subject-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 14px;
+    }
+
+    .trk-subject-name {
+        font-size: 13px;
+        line-height: 22px;
+        color: var(--trk-text);
+    }
+
+    .trk-subject-figures {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: baseline;
+        gap: 12px;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .trk-subject-count {
+        font-size: 12px;
+        color: var(--trk-dim);
+    }
+
+    .trk-subject-percent {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--trk-teal);
+    }
+
+    .trk-bar {
+        height: 5px;
+        margin-top: 8px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(238, 243, 248, 0.09);
+    }
+
+    .trk-bar-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: var(--trk-teal);
+        transition: width 240ms ease;
+    }
+
+    /* الجدول */
+    .trk-hint {
+        margin: 0 0 12px;
+        font-size: 13px;
+        line-height: 22px;
+        color: var(--trk-muted);
+    }
+
+    .trk-note {
+        margin: 0 0 16px;
+        padding: 12px 14px;
+        border: 1px solid var(--trk-line);
+        border-radius: 12px;
+        font-size: 12px;
+        line-height: 22px;
+        color: var(--trk-muted);
+        background: var(--trk-surface);
+    }
+
+    .trk-days {
+        display: grid;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .trk-day {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px 16px;
+        border: 1px solid var(--trk-line);
+        border-radius: 14px;
+        background: var(--trk-surface);
+    }
+
+    .trk-day[data-past] {
+        opacity: 0.66;
+    }
+
+    .trk-day[data-done] {
+        border-color: rgba(110, 195, 174, 0.42);
+    }
+
+    .trk-day[data-exam] {
+        border-color: rgba(220, 192, 138, 0.5);
+        border-inline-start: 3px solid var(--trk-amber);
+        background: var(--trk-amber-soft);
+    }
+
+    .trk-day[data-today] {
+        border-color: var(--trk-teal);
+        box-shadow: inset 0 0 0 1px var(--trk-teal);
+        opacity: 1;
+    }
+
+    .trk-day-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .trk-day-date {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--trk-text);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .trk-day-wd {
+        font-size: 12px;
+        color: var(--trk-muted);
+    }
+
+    .trk-day-count {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        margin-inline-start: auto;
+        font-size: 12px;
+        color: var(--trk-muted);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .trk-day[data-done] .trk-day-count {
+        color: var(--trk-teal);
+    }
+
+    .trk-pill {
+        padding: 2px 9px;
+        border-radius: 999px;
+        font-size: 11px;
+        line-height: 18px;
+    }
+
+    .trk-pill-today {
+        color: var(--trk-teal);
+        background: var(--trk-teal-soft);
+    }
+
+    .trk-pill-exam {
+        color: var(--trk-amber);
+        background: rgba(220, 192, 138, 0.16);
+    }
+
+    .trk-exam-line {
+        margin: 0;
+        font-size: 12px;
+        line-height: 20px;
+        color: var(--trk-amber);
+    }
+
+    .trk-items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .trk-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        min-height: 44px;
+        padding: 0 14px;
+        border: 1px solid var(--trk-line);
+        border-radius: 12px;
+        background: rgba(238, 243, 248, 0.035);
+        color: var(--trk-text);
+        font-family: inherit;
+        font-size: 13px;
+        line-height: 1.4;
+        text-align: start;
+        cursor: pointer;
+        transition: background 140ms ease, border-color 140ms ease;
+    }
+
+    .trk-item:hover {
+        background: rgba(238, 243, 248, 0.085);
+    }
+
+    .trk-item:focus-visible {
+        outline: 2px solid var(--trk-teal);
+        outline-offset: 2px;
+    }
+
+    .trk-item[aria-pressed='true'] {
+        border-color: rgba(110, 195, 174, 0.48);
+        background: var(--trk-teal-soft);
+        color: var(--trk-teal);
+    }
+
+    .trk-item[data-kind='exam'] {
+        border-color: rgba(220, 192, 138, 0.4);
+    }
+
+    .trk-check {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        width: 18px;
+        height: 18px;
+        border: 1.5px solid currentColor;
+        border-radius: 50%;
+        color: var(--trk-dim);
+    }
+
+    .trk-item[aria-pressed='true'] .trk-check {
+        border-color: var(--trk-teal);
+        background: var(--trk-teal);
+        color: #080e16;
+    }
+
+    .trk-check-icon {
+        display: block;
+    }
+
+    .trk-foot {
+        margin: 0;
+        padding-top: 20px;
+        border-top: 1px solid var(--trk-line);
+        font-size: 12px;
+        line-height: 22px;
+        color: var(--trk-dim);
+        text-align: center;
+    }
+
+    @media (min-width: 720px) {
+        .trk-stats {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .trk-stat {
+            grid-template-columns: 1fr;
+            align-items: start;
+            gap: 2px;
+            border-block-start: 0;
+            border-inline-start: 1px solid var(--trk-line);
+        }
+
+        .trk-stat:first-child {
+            border-inline-start: 0;
+        }
+
+        .trk-exam-name {
+            font-size: 24px;
+            line-height: 38px;
+        }
+
+        .trk-sec-title {
+            font-size: 23px;
+            line-height: 34px;
+        }
+    }
+
+    @media (min-width: 880px) {
+        .page {
+            padding: 44px 24px 72px;
+        }
+
+        .trk-days {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .trk-masthead {
+            padding-top: 26px;
+            padding-bottom: 14px;
+        }
+    }
+
+    @media (max-width: 420px) {
+        .page {
+            gap: 28px;
+            padding: 26px 15px 48px;
+        }
+
+        .trk-exam-card {
+            gap: 14px;
+            padding: 18px 16px;
+        }
+
+        .trk-exam-count {
+            padding-inline-start: 14px;
+        }
+
+        .trk-exam-num {
+            font-size: 34px;
+        }
+
+        .trk-masthead-note {
+            font-size: 12.5px;
+        }
+    }
+</style>
+</head>
+<body>
+<main class="page">
+    <header class="trk-masthead">
+        <p class="trk-eyebrow">متابعة يوم بيوم</p>
+        <h1 class="trk-name">خطة المذاكرة</h1>
+        <p class="trk-masthead-sub">من 18 ديسمبر 2026 إلى 17 يناير 2027</p>
+        <div class="trk-masthead-rule" aria-hidden="true"><span></span></div>
+        <p class="trk-masthead-note">الجدول يوم بيوم لحد آخر امتحان. علّم كل مادة بعد ما تخلصها، والنسبة بتتحسب لوحدها.</p>
+    </header>
+
+    <section class="trk-section" aria-labelledby="sec-exam">
+        <div class="trk-sec-head">
+            <h2 class="trk-sec-title" id="sec-exam">الامتحان القادم</h2>
+            <span class="trk-sec-rule" aria-hidden="true"></span>
+        </div>
+        <div id="exam-card"></div>
+    </section>
+
+    <section class="trk-section" aria-labelledby="sec-progress">
+        <div class="trk-sec-head">
+            <h2 class="trk-sec-title" id="sec-progress">التقدم</h2>
+            <span class="trk-sec-rule" aria-hidden="true"></span>
+        </div>
+        <div class="trk-stats" id="stats"></div>
+    </section>
+
+    <section class="trk-section" aria-labelledby="sec-subjects">
+        <div class="trk-sec-head">
+            <h2 class="trk-sec-title" id="sec-subjects">تقدم المواد</h2>
+            <span class="trk-sec-rule" aria-hidden="true"></span>
+        </div>
+        <div class="trk-subjects" id="subjects"></div>
+    </section>
+
+    <section class="trk-section" aria-labelledby="sec-days">
+        <div class="trk-sec-head">
+            <h2 class="trk-sec-title" id="sec-days">الجدول</h2>
+            <span class="trk-sec-rule" aria-hidden="true"></span>
+        </div>
+        <p class="trk-hint">كل يوم فيه مواده. اليوم يبقى كامل لما كل مواده تتعلّم، وأيام الامتحانات مراجعة بس.</p>
+        <p class="trk-note">العلامات بتتحفظ في المتصفح ده لوحده، فتقدر تقفل الصفحة وترجع تكمل. لو مسحت بيانات المتصفح، العلامات بتروح معاها.</p>
+        <ol class="trk-days" id="days"></ol>
+    </section>
+
+    <p class="trk-foot">الخطة من 18 ديسمبر 2026 لحد 17 يناير 2027.</p>
+</main>
+
+<script>
+    const DATA = {"subjects":[{"key":"bahtha","short":"بحتة","full":"أساسيات الرياضيات البحتة والتطبيقية","rank":1},{"key":"tafadul","short":"تفاضل","full":"تفاضل وتكامل (1) وهندسة","rank":2},{"key":"physics","short":"فيزياء","full":"فيزياء عامة (1)","rank":3},{"key":"chem","short":"كيمياء","full":"كيمياء غير عضوية (1) وفيزيائية (1)","rank":4},{"key":"env","short":"بيئية","full":"ثقافة بيئية","rank":5},{"key":"cs","short":"حاسب","full":"مقدمة في الحاسب","rank":6},{"key":"eng","short":"إنجليزي","full":"لغة إنجليزية","rank":6}],"days":[{"date":"2026-12-18","label":"18 ديسمبر","weekday":"الجمعة","exam":null,"examTitle":null,"items":[{"id":"d20261218-bahtha","label":"بحتة","title":"أساسيات الرياضيات البحتة والتطبيقية","subject":"bahtha","kind":"study"},{"id":"d20261218-tafadul","label":"تفاضل","title":"تفاضل وتكامل (1) وهندسة","subject":"tafadul","kind":"study"},{"id":"d20261218-eng","label":"إنجليزي","title":"لغة إنجليزية","subject":"eng","kind":"study"}]},{"date":"2026-12-19","label":"19 ديسمبر","weekday":"السبت","exam":null,"examTitle":null,"items":[{"id":"d20261219-bahtha","label":"بحتة","title":"أساسيات الرياضيات البحتة والتطبيقية","subject":"bahtha","kind":"study"},{"id":"d20261219-tafadul","label":"تفاضل","title":"تفاضل وتكامل (1) وهندسة","subject":"tafadul","kind":"study"},{"id":"d20261219-physics","label":"فيزياء","title":"فيزياء عامة (1)","subject":"physics","kind":"study"}]},{"date":"2026-12-20","label":"20 ديسمبر","weekday":"الأحد","exam":null,"examTitle":null,"items":[{"id":"d20261220-tafadul","label":"تفاضل","title":"تفاضل وتكامل (1) وهندسة","subject":"tafadul","kind":"study"},{"id":"d20261220-env","label":"بيئية","title":"ثقافة بيئية","subject":"env","kind":"study"},{"id":"d20261220-eng","label":"إنجليزي","title":"لغة إنجليزية","subject":"eng","kind":"study"}]},{"date":"2026-12-21","label":"21 ديسمبر","weekday":"الاثنين","exam":null,"examTitle":null,"items":[{"id":"d20261221-bahtha","label":"بحتة","title":"أساسيات الرياضيات البحتة والتطبيقية","subject":"bahtha","kind":"study"},{"id":"d20261221-physics","label":"فيزياء","title":"فيزياء عامة (1)","subject":"physics","kind":"study"},{"id":"d20261221-env","label":"بيئية","title":"ثقافة بيئية","subject":"env","kind":"study"}]},{"date":"2026-12-22","label":"22 ديسمبر","weekday":"الثلاثاء","exam":null,"examTitle":null,"items":[{"id":"d20261222-bahtha","label":"بحتة","title":"أساسيات الرياضيات البحتة والتطبيقية","subject":"bahtha","kind":"study"},{"id":"d20261222-tafadul","label":"تفاضل","title":"تفاضل وتكامل (1) وهندسة","subject":"tafadul","kind":"study"},{"id":"d20261222-env","label":"بيئية","title":"ثقافة بيئية","subject":"env","kind":"study"}]},{"date":"2026-12-23","label":"23 ديسمبر","weekday":"الأربعاء","exam":null,"examTitle":null,"items":[{"id":"d20261223-bahtha","label":"بحتة","title":"أساسيات الرياضيات البحتة والتطبيقية","subject":"bahtha","kind":"study"},{"id":"d20261223-physics","label":"فيزياء","title":"فيزياء عامة (1)","subject":"physics","kind":"study"},{"id":"d20261223-env","label":"بيئية","title":"ثقافة بيئية","subject":"env","kind":"study"}]},{"date":"2026-12-24","label":"24 ديسمبر","weekday":"الخميس","exam":null,"examTitle":null,"items":[{"id":"d20261224-tafadul","label":"تفاضل","title":"تفاضل وتكامل (1) وهندسة","subject":"tafadul","kind":"study"},{"id":"d20261224-env","label":"بيئية","title":"ثقافة بيئية","subject":"env","kind":"study"},{"id":"d20261224-eng","label":"إنجليزي","title":"لغة إنجليزية","subject":"eng","kind":"study"}]},{"date":"2026-12-25","label":"25 ديسمبر","weekday":"الجمعة","exam":null,"examTitle":null,"items":[{"id":"d20261225-physics","label":"فيزياء","title":"فيزياء عامة (1)","subject":"physics","kind":"study"},{"id":"d20261225-chem","label":"كيمياء","title":"كيمياء غير عضوية (1) وفيزيائية (1)","subject":"chem","kind":"study"},{"id":"d20261225-env","label":"بيئية","title":"ثقافة بيئية","subject":"env","kind":"study"}]},{"date":"2026-12-26","label":"26 ديسمبر","weekday":"السبت","exam":null,"examTitle":null,"items":[{"id":"d20261226-bahtha","label":"بحتة","title":"أساسيات الرياضيات البحتة والتطبيقية","subject":"bahtha","kind":"study"},{"id":"d20261226-tafadul","label":"تفاضل","title":"تفاضل وتكامل (1) وهندسة","subject":"tafadul","kind":"study"},{"id":"d20261226-physics","label":"فيزياء","title":"فيزياء عامة (1)","subject":"physics","kind":"study"}]},{"date":"2026-12-27","label":"27 ديسمبر","weekday":"الأحد","exam":null,"examTitle":null,"items":[{"id":"d20261227-bahtha","label":"بحتة","title":"أساسيات الرياضيات البحتة والتطبيقية","subject":"bahtha","kind":"study"},{"id":"d20261227-tafadul","label":"تفاضل","title":"تفاضل وتكامل (1) وهندسة","subject":"tafadul","kind":"study"},{"id":"d20261227-env","label":"بيئية","title":"ثقافة بيئية","subject":"env","kind":"study"}]},{"date":"2026-12-28","label":"28 ديسمبر","weekday":"الاثنين","exam":null,"examTitle":null,"items":[{"id":"d20261228-bahtha","label":"بحتة","title":"أساسيات الرياضيات البحتة والتطبيقية","subject":"bahtha","kind":"study"},{"id":"d20261228-env","label":"بيئية","title":"ثقافة بيئية","subject":"env","kind":"study"},{"id":"d20261228-eng","label":"إنجليزي","title":"لغة إنجليزية","subject":"eng","kind":"study"}]},{"date":"2026-12-29","label":"29 ديسمبر","weekday":"الثلاثاء","exam":"eng","examTitle":"لغة إنجليزية","items":[{"id":"d20261229-review","label":"مراجعة أخيرة","title":"مراجعة أخيرة قبل امتحان لغة إنجليزية","subject":"eng","kind":"review"},{"id":"d20261229-exam","label":"الامتحان","title":"امتحان لغة إنجليزية","subject":"eng","kind":"exam"}]},{"date":"2026-12-30","label":"30 ديسمبر","weekday":"الأربعاء","exam":null,"examTitle":null,"items":[{"id":"d20261230-bahtha","label":"بحتة","title":"أساسيات الرياضيات البحتة والتطبيقية","subject":"bahtha","kind":"study"},{"id":"d20261230-env","label":"بيئية","title":"ثقافة بيئية","subject":"env","kind":"study"},{"id":"d20261230-cs","label":"حاسب","title":"مقدمة في الحاسب","subject":"cs","kind":"study"}]},{"date":"2026-12-31","label":"31 ديسمبر","weekday":"الخميس","exam":"env","examTitle":"ثقافة بيئية","items":[{"id":"d20261231-review","label":"مراجعة أخيرة","title":"مراجعة أخيرة قبل امتحان ثقافة بيئية","subject":"env","kind":"review"},{"id":"d20261231-exam","label":"الامتحان","title":"امتحان ثقافة بيئية","subject":"env","kind":"exam"}]},{"date":"2027-01-01","label":"1 يناير","weekday":"الجمعة","exam":null,"examTitle":null,"items":[{"id":"d20270101-physics","label":"فيزياء","title":"فيزياء عامة (1)","subject":"physics","kind":"study"},{"id":"d20270101-chem","label":"كيمياء","title":"كيمياء غير عضوية (1) وفيزيائية (1)","subject":"chem","kind":"study"}]},{"date":"2027-01-02","label":"2 يناير","weekday":"السبت","exam":null,"examTitle":null,"items":[{"id":"d20270102-physics","label":"فيزياء","title":"فيزياء عامة (1)","subject":"physics","kind":"study"},{"id":"d20270102-chem","label":"كيمياء","title":"كيمياء غير عضوية (1) وفيزيائية (1)","subject":"chem","kind":"study"},{"id":"d20270102-cs","label":"حاسب","title":"مقدمة في الحاسب","subject":"cs","kind":"study"}]},{"date":"2027-01-03","label":"3 يناير","weekday":"الأحد","exam":"physics","examTitle":"فيزياء عامة (1)","items":[{"id":"d20270103-review","label":"مراجعة أخيرة","title":"مراجعة أخيرة قبل امتحان فيزياء عامة (1)","subject":"physics","kind":"review"},{"id":"d20270103-exam","label":"الامتحان","title":"امتحان فيزياء عامة (1)","subject":"physics","kind":"exam"}]},{"date":"2027-01-04","label":"4 يناير","weekday":"الاثنين","exam":null,"examTitle":null,"items":[{"id":"d20270104-bahtha","label":"بحتة","title":"أساسيات الرياضيات البحتة والتطبيقية","subject":"bahtha","kind":"study"},{"id":"d20270104-chem","label":"كيمياء","title":"كيمياء غير عضوية (1) وفيزيائية (1)","subject":"chem","kind":"study"},{"id":"d20270104-cs","label":"حاسب","title":"مقدمة في الحاسب","subject":"cs","kind":"study"}]},{"date":"2027-01-05","label":"5 يناير","weekday":"الثلاثاء","exam":"cs","examTitle":"مقدمة في الحاسب","items":[{"id":"d20270105-review","label":"مراجعة أخيرة","title":"مراجعة أخيرة قبل امتحان مقدمة في الحاسب","subject":"cs","kind":"review"},{"id":"d20270105-exam","label":"الامتحان","title":"امتحان مقدمة في الحاسب","subject":"cs","kind":"exam"}]},{"date":"2027-01-06","label":"6 يناير","weekday":"الأربعاء","exam":null,"examTitle":null,"items":[{"id":"d20270106-bahtha","label":"بحتة","title":"أساسيات الرياضيات البحتة والتطبيقية","subject":"bahtha","kind":"study"},{"id":"d20270106-tafadul","label":"تفاضل","title":"تفاضل وتكامل (1) وهندسة","subject":"tafadul","kind":"study"},{"id":"d20270106-chem","label":"كيمياء","title":"كيمياء غير عضوية (1) وفيزيائية (1)","subject":"chem","kind":"study"}]},{"date":"2027-01-07","label":"7 يناير","weekday":"الخميس","exam":null,"examTitle":null,"items":[{"id":"d20270107-bahtha","label":"بحتة","title":"أساسيات الرياضيات البحتة والتطبيقية","subject":"bahtha","kind":"study"},{"id":"d20270107-tafadul","label":"تفاضل","title":"تفاضل وتكامل (1) وهندسة","subject":"tafadul","kind":"study"},{"id":"d20270107-chem","label":"كيمياء","title":"كيمياء غير عضوية (1) وفيزيائية (1)","subject":"chem","kind":"study"}]},{"date":"2027-01-08","label":"8 يناير","weekday":"الجمعة","exam":null,"examTitle":null,"items":[{"id":"d20270108-bahtha","label":"بحتة","title":"أساسيات الرياضيات البحتة والتطبيقية","subject":"bahtha","kind":"study"},{"id":"d20270108-chem","label":"كيمياء","title":"كيمياء غير عضوية (1) وفيزيائية (1)","subject":"chem","kind":"study"}]},{"date":"2027-01-09","label":"9 يناير","weekday":"السبت","exam":null,"examTitle":null,"items":[{"id":"d20270109-bahtha","label":"بحتة","title":"أساسيات الرياضيات البحتة والتطبيقية","subject":"bahtha","kind":"study"},{"id":"d20270109-tafadul","label":"تفاضل","title":"تفاضل وتكامل (1) وهندسة","subject":"tafadul","kind":"study"},{"id":"d20270109-chem","label":"كيمياء","title":"كيمياء غير عضوية (1) وفيزيائية (1)","subject":"chem","kind":"study"}]},{"date":"2027-01-10","label":"10 يناير","weekday":"الأحد","exam":"chem","examTitle":"كيمياء غير عضوية (1) وفيزيائية (1)","items":[{"id":"d20270110-review","label":"مراجعة أخيرة","title":"مراجعة أخيرة قبل امتحان كيمياء غير عضوية (1) وفيزيائية (1)","subject":"chem","kind":"review"},{"id":"d20270110-exam","label":"الامتحان","title":"امتحان كيمياء غير عضوية (1) وفيزيائية (1)","subject":"chem","kind":"exam"}]},{"date":"2027-01-11","label":"11 يناير","weekday":"الاثنين","exam":null,"examTitle":null,"items":[{"id":"d20270111-bahtha","label":"بحتة","title":"أساسيات الرياضيات البحتة والتطبيقية","subject":"bahtha","kind":"study"},{"id":"d20270111-tafadul","label":"تفاضل","title":"تفاضل وتكامل (1) وهندسة","subject":"tafadul","kind":"study"}]},{"date":"2027-01-12","label":"12 يناير","weekday":"الثلاثاء","exam":null,"examTitle":null,"items":[{"id":"d20270112-bahtha","label":"بحتة","title":"أساسيات الرياضيات البحتة والتطبيقية","subject":"bahtha","kind":"study"},{"id":"d20270112-tafadul","label":"تفاضل","title":"تفاضل وتكامل (1) وهندسة","subject":"tafadul","kind":"study"}]},{"date":"2027-01-13","label":"13 يناير","weekday":"الأربعاء","exam":null,"examTitle":null,"items":[{"id":"d20270113-bahtha","label":"بحتة","title":"أساسيات الرياضيات البحتة والتطبيقية","subject":"bahtha","kind":"study"},{"id":"d20270113-tafadul","label":"تفاضل","title":"تفاضل وتكامل (1) وهندسة","subject":"tafadul","kind":"study"}]},{"date":"2027-01-14","label":"14 يناير","weekday":"الخميس","exam":"tafadul","examTitle":"تفاضل وتكامل (1) وهندسة","items":[{"id":"d20270114-review","label":"مراجعة أخيرة","title":"مراجعة أخيرة قبل امتحان تفاضل وتكامل (1) وهندسة","subject":"tafadul","kind":"review"},{"id":"d20270114-exam","label":"الامتحان","title":"امتحان تفاضل وتكامل (1) وهندسة","subject":"tafadul","kind":"exam"}]},{"date":"2027-01-15","label":"15 يناير","weekday":"الجمعة","exam":null,"examTitle":null,"items":[{"id":"d20270115-bahtha","label":"بحتة","title":"أساسيات الرياضيات البحتة والتطبيقية","subject":"bahtha","kind":"study"}]},{"date":"2027-01-16","label":"16 يناير","weekday":"السبت","exam":null,"examTitle":null,"items":[{"id":"d20270116-bahtha","label":"بحتة","title":"أساسيات الرياضيات البحتة والتطبيقية","subject":"bahtha","kind":"study"}]},{"date":"2027-01-17","label":"17 يناير","weekday":"الأحد","exam":"bahtha","examTitle":"أساسيات الرياضيات البحتة والتطبيقية","items":[{"id":"d20270117-review","label":"مراجعة أخيرة","title":"مراجعة أخيرة قبل امتحان أساسيات الرياضيات البحتة والتطبيقية","subject":"bahtha","kind":"review"},{"id":"d20270117-exam","label":"الامتحان","title":"امتحان أساسيات الرياضيات البحتة والتطبيقية","subject":"bahtha","kind":"exam"}]}],"totals":{"items":77,"days":31,"exams":7}};
+</script>
+<script>
+    (function () {
+        'use strict';
+
+        var STORAGE_KEY = 'study-plan-progress-v1';
+        var data = DATA;
+        var subjects = data.subjects;
+        var days = data.days;
+
+        function subjectOf(key) {
+            for (var i = 0; i < subjects.length; i += 1) {
+                if (subjects[i].key === key) return subjects[i];
+            }
+            return subjects[0];
+        }
+
+        // ---- الحفظ في المتصفح -------------------------------------------------
+        function load() {
+            var done = {};
+            try {
+                var raw = window.localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    var parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') {
+                        Object.keys(parsed).forEach(function (id) {
+                            if (parsed[id] === true) done[id] = true;
+                        });
+                    }
+                }
+            } catch (error) {
+                done = {};
+            }
+            return done;
+        }
+
+        function persist(done) {
+            try {
+                window.localStorage.setItem(STORAGE_KEY, JSON.stringify(done));
+            } catch (error) {
+                /* التخزين مقفول في المتصفح: الصفحة بتشتغل بس العلامات مش بتتحفظ */
+            }
+        }
+
+        var done = load();
+
+        // ---- حساب ------------------------------------------------------------
+        function dateValue(key) {
+            var parts = key.split('-').map(Number);
+            return Date.UTC(parts[0], parts[1] - 1, parts[2]);
+        }
+
+        function todayKey() {
+            var now = new Date();
+            var month = String(now.getMonth() + 1).padStart(2, '0');
+            var day = String(now.getDate()).padStart(2, '0');
+            return now.getFullYear() + '-' + month + '-' + day;
+        }
+
+        function daysBetween(from, to) {
+            return Math.round((dateValue(to) - dateValue(from)) / 86400000);
+        }
+
+        function countWord(count) {
+            if (count === 1) return 'يوم';
+            if (count === 2) return 'يومين';
+            if (count <= 10) return 'أيام';
+            return 'يوم';
+        }
+
+        function percentOf(part, whole) {
+            return whole === 0 ? 0 : Math.round((part / whole) * 100);
+        }
+
+        function checkMark() {
+            return '<svg class="trk-check-icon" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><path d="M2.5 8.4 6 12l7.5-8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"></path></svg>';
+        }
+
+        var totalItems = 0;
+        days.forEach(function (day) {
+            totalItems += day.items.length;
+        });
+
+        var examCard = document.getElementById('exam-card');
+        var statsEl = document.getElementById('stats');
+        var subjectsEl = document.getElementById('subjects');
+        var daysEl = document.getElementById('days');
+
+        function render() {
+            var today = todayKey();
+            var doneItems = 0;
+            var completeDays = 0;
+
+            var dayHtml = days.map(function (day) {
+                var finished = 0;
+                day.items.forEach(function (item) {
+                    if (done[item.id]) finished += 1;
+                });
+                var complete = finished === day.items.length;
+                var isToday = day.date === today;
+                if (complete) completeDays += 1;
+                doneItems += finished;
+
+                var attrs = '';
+                if (day.exam) attrs += ' data-exam';
+                if (isToday) attrs += ' data-today';
+                if (complete) attrs += ' data-done';
+                if (!isToday && day.date < today && !complete) attrs += ' data-past';
+
+                var pills = '';
+                if (isToday) pills += '<span class="trk-pill trk-pill-today">النهاردة</span>';
+                if (day.exam) pills += '<span class="trk-pill trk-pill-exam">امتحان</span>';
+
+                var itemsHtml = day.items.map(function (item) {
+                    var isDone = done[item.id] === true;
+                    var label = item.title + '، ' + (isDone ? 'تم' : 'لسه');
+                    return (
+                        '<li>' +
+                        '<button type="button" class="trk-item" data-id="' + item.id + '" data-kind="' + item.kind + '"' +
+                        ' aria-pressed="' + (isDone ? 'true' : 'false') + '" aria-label="' + label + '">' +
+                        '<span class="trk-check" aria-hidden="true">' + (isDone ? checkMark() : '') + '</span>' +
+                        '<span class="trk-item-label">' + item.label + '</span>' +
+                        '</button>' +
+                        '</li>'
+                    );
+                }).join('');
+
+                var examLine = day.exam
+                    ? '<p class="trk-exam-line">' + day.examTitle + '، من <bdi>10:00</bdi> إلى <bdi>12:00</bdi></p>'
+                    : '';
+
+                return (
+                    '<li class="trk-day"' + attrs + '>' +
+                    '<div class="trk-day-head">' +
+                    '<span class="trk-day-date">' + day.label + '</span>' +
+                    '<span class="trk-day-wd">' + day.weekday + '</span>' +
+                    pills +
+                    '<span class="trk-day-count">' + (complete ? checkMark() : '') +
+                    '<bdi>' + finished + ' من ' + day.items.length + '</bdi></span>' +
+                    '</div>' +
+                    examLine +
+                    '<ul class="trk-items">' + itemsHtml + '</ul>' +
+                    '</li>'
+                );
+            }).join('');
+
+            daysEl.innerHTML = dayHtml;
+
+            var nextExam = null;
+            for (var i = 0; i < days.length; i += 1) {
+                if (days[i].exam && days[i].date >= today) {
+                    nextExam = days[i];
+                    break;
+                }
+            }
+            var daysLeft = nextExam ? daysBetween(today, nextExam.date) : 0;
+
+            if (nextExam) {
+                examCard.innerHTML =
+                    '<div class="trk-exam-card">' +
+                    '<div class="trk-exam-main">' +
+                    '<p class="trk-exam-name">' + nextExam.examTitle + '</p>' +
+                    '<p class="trk-exam-when">' + nextExam.weekday + ' ' + nextExam.label + '، من <bdi>10:00</bdi> إلى <bdi>12:00</bdi></p>' +
+                    '</div>' +
+                    (daysLeft === 0
+                        ? '<div class="trk-exam-count"><span class="trk-exam-today">النهاردة</span></div>'
+                        : '<div class="trk-exam-count"><span class="trk-exam-num">' + daysLeft + '</span><span class="trk-exam-unit">' + countWord(daysLeft) + '</span></div>') +
+                    '</div>';
+            } else {
+                examCard.innerHTML =
+                    '<div class="trk-exam-card"><div class="trk-exam-main">' +
+                    '<p class="trk-exam-name">مفيش امتحانات باقية</p>' +
+                    '</div></div>';
+            }
+
+            var itemsPercent = percentOf(doneItems, totalItems);
+            var daysPercent = percentOf(completeDays, days.length);
+
+            statsEl.innerHTML =
+                '<div class="trk-stat">' +
+                '<span class="trk-stat-value"><bdi>' + itemsPercent + '%</bdi></span>' +
+                '<span class="trk-stat-label">العناصر المكتملة</span>' +
+                '<span class="trk-stat-note"><bdi>' + doneItems + ' من ' + totalItems + '</bdi></span>' +
+                '</div>' +
+                '<div class="trk-stat">' +
+                '<span class="trk-stat-value"><bdi>' + daysPercent + '%</bdi></span>' +
+                '<span class="trk-stat-label">الأيام المكتملة</span>' +
+                '<span class="trk-stat-note"><bdi>' + completeDays + ' من ' + days.length + '</bdi></span>' +
+                '</div>' +
+                '<div class="trk-stat">' +
+                '<span class="trk-stat-value"><bdi>' + (nextExam ? daysLeft : 0) + '</bdi></span>' +
+                '<span class="trk-stat-label">أيام للامتحان القادم</span>' +
+                '<span class="trk-stat-note">' +
+                (nextExam ? '<bdi>' + nextExam.weekday + ' ' + nextExam.label + '</bdi>' : 'خلصت الامتحانات') +
+                '</span>' +
+                '</div>';
+
+            subjectsEl.innerHTML = subjects.map(function (subject) {
+                var total = 0;
+                var finished = 0;
+                days.forEach(function (day) {
+                    day.items.forEach(function (item) {
+                        if (item.subject !== subject.key) return;
+                        total += 1;
+                        if (done[item.id]) finished += 1;
+                    });
+                });
+                var percent = percentOf(finished, total);
+                return (
+                    '<div class="trk-subject">' +
+                    '<div class="trk-subject-head">' +
+                    '<span class="trk-subject-name">' + subject.full + '</span>' +
+                    '<span class="trk-subject-figures">' +
+                    '<bdi class="trk-subject-count">' + finished + ' من ' + total + '</bdi>' +
+                    '<bdi class="trk-subject-percent">' + percent + '%</bdi>' +
+                    '</span>' +
+                    '</div>' +
+                    '<div class="trk-bar"><div class="trk-bar-fill" style="width:' + percent + '%"></div></div>' +
+                    '</div>'
+                );
+            }).join('');
+        }
+
+        daysEl.addEventListener('click', function (event) {
+            var button = event.target.closest('button[data-id]');
+            if (!button) return;
+            var id = button.getAttribute('data-id');
+            if (done[id]) {
+                delete done[id];
+            } else {
+                done[id] = true;
+            }
+            persist(done);
+            render();
+            var again = daysEl.querySelector('button[data-id="' + id + '"]');
+            if (again) again.focus();
+        });
+
+        render();
+    })();
+</script>
+</body>
+</html>
